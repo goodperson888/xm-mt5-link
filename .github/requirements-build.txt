@@ -1,0 +1,6 @@
+Nuitka==4.4.2
+ordered-set==4.1.0
+zstandard==0.26.0
+cryptography==51.0.1
+rsa==4.9.1
+pyasn1==0.6.5
