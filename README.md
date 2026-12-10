@@ -9,11 +9,13 @@
 - [浏览器插件 ZIP](https://github.com/goodperson888/xm-mt5-link/releases/latest/download/XM-MT5-Link-Extension.zip)
 - [使用说明](docs/使用说明.html)
 
-首次发布成功后以上链接生效；每次手动发布成功都会指向新版本，无需更换客户下载链接。旧版本保存在 Releases，更新由用户手动下载，不会后台自动升级。
+每次手动发布成功以上链接都会指向新版本，无需更换客户下载链接。旧版本保存在 Releases，更新由用户手动下载，不会后台自动升级。
 
 ## 客户使用
 
-完整解压，双击“启动联动.cmd”（也可打开包内 EXE），按向导填写模拟账户、安装 EA；MT5 挂载 EA 并加载本组 set、允许本组 WebRequest 地址。在实际使用的浏览器环境装插件，导入本组连接文件。客户无需安装 Python、Git 或编译工具。
+下载上面的 **Windows x64 完整包**（文件名 `XM-MT5-Link-Windows-x64.zip`），解压到独立文件夹后直接双击 **XM-Link.exe**，也可用“启动联动.cmd”。请保留 EXE 同目录全部文件。单独的插件包、GitHub 的 Source code ZIP 和绿色 Code → Download ZIP 都不是完整程序。
+
+按向导填写模拟账户、安装 EA；MT5 挂载 EA 并加载本组 set、允许本组 WebRequest 地址。在实际使用的浏览器环境装插件，导入本组连接文件。客户无需安装 Python、Git 或编译工具。
 
 HubStudio：目标环境 → 编辑环境 → 高级设置 → 端口扫描保护 → “允许被扫描的本地网络端口”追加本组端口，默认 `18767`。保留保护和已有项，保存后关闭并重开环境。多组使用界面实际端口；仅允许网址 `127.0.0.1` 不能代替端口放行。
 
@@ -26,5 +28,7 @@ HubStudio：目标环境 → 编辑环境 → 高级设置 → 端口扫描保�
 Windows runner 编译独立 EXE，验证资源签名、强制离线授权、Tk 和隔离 EA 安装。全部通过后才生成公开 Release；失败保留旧下载版本。可取消“发布”只生成 Actions 构建产物。
 
 公开仓库仅保存流程、使用文档和 AES-GCM 加密构建输入；解密密钥使用仓库 Actions Secret，签发私钥仍留在发行方本机。仓库及 Release 不包含授权签发私钥、客户账户配置或运行记录。原始源码更新后，由发行方本机重新准备加密输入并提交，再手动打包。
+
+开发明文源码另存于发行方私有仓库 `goodperson888/xm-mt5-link-source`，使用获授权的 GitHub 账号拉取。这里是客户下载与手动构建入口。
 
 CI 安装自检不等于券商交易验收；真实 Stop Out、多品种、非空挂单和客户机器的实际执行仍需对应验证。软件未附 Windows Authenticode 代码签名证书。

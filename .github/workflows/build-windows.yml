@@ -65,7 +65,8 @@ jobs:
           $installed = Join-Path $env:RUNNER_TEMP 'xmlink-installed'
           Expand-Archive -LiteralPath "$dist/XM-MT5-Link-Windows-x64.zip" -DestinationPath $installed
           $report = Join-Path $dist 'windows-self-test.json'
-          $exe = Join-Path $installed 'XM-Link/XM联动.exe'
+          $exe = Join-Path $installed 'XM-Link.exe'
+          if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw '压缩包根目录缺少 XM-Link.exe' }
           $process = Start-Process -FilePath $exe -ArgumentList @('self-test', '--report', ('"' + $report + '"')) -PassThru
           if (-not $process.WaitForExit(90000)) { $process.Kill(); throw 'EXE 自检超时' }
           $process.Refresh()
@@ -106,6 +107,8 @@ jobs:
           Windows x64 独立 EXE，无需安装 Python。强制离线授权；本次通过资源签名、Tk、临时 EA 安装及连接参数自检。仅模拟账户，券商实际执行与 Stop Out 需对应验收。
 
           固定下载：https://github.com/${{ github.repository }}/releases/latest/download/XM-MT5-Link-Windows-x64.zip
+
+          请下载 XM-MT5-Link-Windows-x64.zip 完整包，解压到独立目录后直接双击 XM-Link.exe。浏览器插件 ZIP 和 GitHub 自动生成的 Source code ZIP 都不是完整程序。请保留 EXE 同目录全部文件。
 
           HubStudio 请在目标环境的端口扫描保护允许列表追加本组端口（默认18767），保存后关闭并重开环境。详见包内使用说明。
           "@ | Set-Content -LiteralPath $notes -Encoding utf8
