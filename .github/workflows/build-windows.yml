@@ -104,7 +104,7 @@ jobs:
           @"
           手动构建：$($metadata.build)。EA $($metadata.ea_version)，插件 $($metadata.extension_version)。
 
-          Windows x64 独立 EXE，无需安装 Python。强制离线授权；本次通过资源签名、Tk、临时 EA 安装及连接参数自检。仅模拟账户，券商实际执行与 Stop Out 需对应验收。
+          Windows x64 独立 EXE，无需安装 Python。强制离线授权；本次通过资源签名、Tk、临时 EA 安装及连接参数自检。支持明确选择模拟／实盘账户，按实际账户类型校验；实盘成交与 Stop Out 尚未现场验收。
 
           固定下载：https://github.com/${{ github.repository }}/releases/latest/download/XM-MT5-Link-Windows-x64.zip
 
