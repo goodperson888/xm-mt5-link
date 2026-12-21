@@ -74,11 +74,10 @@ jobs:
           $check = Get-Content $report -Raw | ConvertFrom-Json
           if (-not $check.passed -or $check.trades_submitted -or $check.service_started) { throw 'EXE 自检结果不符合要求' }
           Get-Content $report
-          $env:XM_PUBLIC_DIST = $dist
-          Push-Location $env:XM_SOURCE
-          python -c "import os,hashlib,zipfile; from pathlib import Path; from scripts.package import SOURCE_FILES; output=Path(os.environ['XM_PUBLIC_DIST'])/'XM-MT5-Link-Extension.zip'; archive=zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED); [archive.write(name,name.removeprefix('extension/')) for name in SOURCE_FILES if name.startswith('extension/') and not name.startswith('extension/fixtures/')]; archive.close(); output.with_suffix('.zip.sha256').write_text(hashlib.sha256(output.read_bytes()).hexdigest()+'  '+output.name+'\n',encoding='utf-8')"
-          if ($LASTEXITCODE -ne 0) { throw '插件包生成失败' }
-          Pop-Location
+          $plugin = Join-Path $dist 'XM-MT5-Link-Extension.zip'
+          Copy-Item -LiteralPath (Join-Path $installed 'XM-MT5-Link-Extension.zip') -Destination $plugin
+          $hash = (Get-FileHash -LiteralPath $plugin -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  XM-MT5-Link-Extension.zip" | Set-Content -LiteralPath "$plugin.sha256" -Encoding utf8NoBOM
       - name: 保留已验证的成品
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -108,7 +107,7 @@ jobs:
 
           机器共享授权：同一电脑及系统用户导入一次，各账户组共享有效期和同时运行额度，换交易账户无需重签。组数由发行方选择，旧账户对授权按原范围兼容；升级机器授权需重新签发，原密钥继续使用。超额或到期保留已有仓位退出保护。
 
-          v1.028 新增迷你模式、窗口置顶、异常声音提醒和本组脱敏诊断包，开仓入队与领取时复核两端状态和合约参数。离线授权支持机器共享、指定账户对白名单、累计账户限额，兼容旧授权。升级请停止并退出软件，备份并保留 config、groups 和 runtime。已有插件 0.3.9、EA 1.020 无需重装。
+          v1.029 首次打开可直接导出机器申请，无需填写交易账号。指纹浏览器直接上传 XM-MT5-Link-Extension.zip。插件 0.3.10 支持在未接入网站上按需导出脱敏兼容报告，不会启用该站交易。升级前停止并退出，备份及保留 config、groups 和 runtime，更新完整包和插件。已有 EA 1.020 与原授权可继续使用。
 
           固定下载：https://github.com/${{ github.repository }}/releases/latest/download/XM-MT5-Link-Windows-x64.zip
 
