@@ -3,7 +3,7 @@
   "build": "2026-12-24-v1.034",
   "ea_version": "1.020",
   "extension_version": "0.3.15",
-  "encrypted_sha256": "73949bbbe0e1a00c9966aa0e5d8e23fe61f8ba6dc45f804719ac8b97252091b1",
-  "plaintext_sha256": "7dd6ddf176aa44bc7fa65482fe73eea5865b2589db48ecd57dc0cae3522aa1c0",
+  "encrypted_sha256": "f6b9e6c84229bca7b3c9873efae67b1429eee39b492209b0b0aa99a26b94def1",
+  "plaintext_sha256": "213dfebefd0df23ebabf87953d7174e460070e0822b88194e7fc24cefb8a97b4",
   "issuer_private_key_uploaded": false
 }
