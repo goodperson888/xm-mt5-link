@@ -1,6 +1,6 @@
 # XM × MT5 Windows 下载
 
-v1.036 · 同组同账号仅改品种或合约，保留原凭证，插件与 EA 自动同步。启动前检查网页品种；网页采集临时超时可自动重试。升级前停止并退出，备份及保留 config、groups 和 runtime。更新完整包和实际浏览器环境内的插件 0.3.17，刷新 XM 网页。EA 1.020 与有效授权可继续使用。切换账号、服务器或实盘/模拟类型后仍须重新加载本组 SET 并导入新的 xm-connection.json。旧版已经变更的令牌须先重新绑定一次。
+v1.037 · 新电脑下载 XM-MT5-Link-Setup-x64.exe，双击后点「安装」。自动创建桌面快捷方式并打开向导，默认不交易。首次从 ZIP 版升级，先核对两端、退出程序，备份 config、groups 和 runtime，再选择原 XM-Link.exe 所在目录。后续安装会记住位置。已有插件 0.3.17、EA 1.020 和有效凭证可沿用。
 
 黄金品种：在“编辑 / 换号”或首次配置中填写 XM 和 MT5 的完整代码，例如 GOLD → XAUUSDm。仅当已核对同一标的、相同每手合约数量时，多个 XM 代码可用逗号分隔（如 GOLD,GOLD_）。严格区分大小写和后缀。旧组保留 GOLD_，不会自动增加品种。空仓检查不能验证下一笔成交的品种。遇到品种未确认，先核对两端实际持仓和挂单。两端确已空仓后，在仅检查连接状态刷新 XM，等双边显示最新空仓，再停止并关闭控制窗口。同组同账号仅修改品种或合约，打开控制窗口后，原 EA 和已绑定的 0.3.17 插件自动同步，不用重新导入。停止状态、双边空仓且无待核对事件时，网页可自动刷新一次。若仍提示等待同步，核对两端状态后刷新一次。核对插件显示的品种。不会补开之前的订单。
 
@@ -8,6 +8,7 @@ v1.036 · 同组同账号仅改品种或合约，保留原凭证，插件与 EA 
 
 ## 固定下载地址
 
+- [一键安装 · 新客户推荐](https://github.com/goodperson888/xm-mt5-link/releases/latest/download/XM-MT5-Link-Setup-x64.exe)
 - [Windows x64 完整包](https://github.com/goodperson888/xm-mt5-link/releases/latest/download/XM-MT5-Link-Windows-x64.zip)
 - [Windows 包 SHA-256](https://github.com/goodperson888/xm-mt5-link/releases/latest/download/XM-MT5-Link-Windows-x64.zip.sha256)
 - [浏览器插件 ZIP](https://github.com/goodperson888/xm-mt5-link/releases/latest/download/XM-MT5-Link-Extension.zip)
@@ -17,9 +18,9 @@ v1.036 · 同组同账号仅改品种或合约，保留原凭证，插件与 EA 
 
 ## 客户使用
 
-首次打开先点“导出机器申请”，把 .xmlreq 交给发行方；收到 .xmllic 后点“导入离线授权”。不需要预填账号、安装 EA 或登录网页。点“进入账户组管理 → 新增账户组”再配置交易账户。指定账户白名单用户可先进入账户组管理，逐组配置后导出指定账户申请。
+首次打开先点“导出机器申请”，把 .xmlreq 交给发行方；收到 .xmllic 后点“导入离线授权”。不需要预填账号、安装 EA 或登录网页。首次导入授权成功后自动进入账户配置。指定账户授权用户可点“直接配置账户”，之后在每组“软件授权”里导出指定账户申请。
 
-比特／HubStudio 上传插件时，直接选完整包解压后与 XM-Link.exe 同目录的 `XM-MT5-Link-Extension.zip`，不解压、不改后缀。普通 Chrome 选择“加载已解压的扩展程序”，选 `extension` 目录。每个环境只保留一份插件。
+比特／HubStudio 上传插件时，直接选与 XM-Link.exe 同目录的 `XM-MT5-Link-Extension.zip`，不解压、不改后缀。普通 Chrome 选择“加载已解压的扩展程序”，选 `extension` 目录。每个环境只保留一份插件。
 
 ## 强平或跟单异常如何反馈
 
@@ -43,7 +44,7 @@ v1.036 · 同组同账号仅改品种或合约，保留原凭证，插件与 EA 
 
 刷新采集仅支持 my.xm.com、my.xmcnmarketplace.net 和 my.xmwebsite.online。采集功能本身不会启用交易。采集记录当前标签页的脱敏接口路径、跨域来源分组、页面控件、请求方法、响应和交易推送字段类型、相对时序。不会自动下单、重放请求、导出登录凭据、账号、金额或报文原文，不自动上传。内嵌页面、二进制、未知推送格式及超出容量的内容可能缺失。
 
-下载上面的 **Windows x64 完整包**（文件名 `XM-MT5-Link-Windows-x64.zip`），解压到独立文件夹后直接双击 **XM-Link.exe**，也可用“启动联动.cmd”。请保留 EXE 同目录全部文件。单独的插件包、GitHub 的 Source code ZIP 和绿色 Code → Download ZIP 都不是完整程序。
+使用 ZIP 免安装版时，完整解压后双击 XM-Link.exe。单独的插件包、GitHub 的 Source code ZIP 都不是完整程序。
 
 按向导选择账户类型、填写账户并安装 EA；MT5 挂载 EA 并加载本组 set、允许本组 WebRequest 地址。在实际使用的浏览器环境装插件，导入本组连接文件。客户无需安装 Python、Git 或编译工具。
 

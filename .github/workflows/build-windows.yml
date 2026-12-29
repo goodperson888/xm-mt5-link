@@ -112,6 +112,9 @@ jobs:
           Copy-Item -LiteralPath (Join-Path $installed 'XM-MT5-Link-Extension.zip') -Destination $plugin
           $hash = (Get-FileHash -LiteralPath $plugin -Algorithm SHA256).Hash.ToLowerInvariant()
           "$hash  XM-MT5-Link-Extension.zip" | Set-Content -LiteralPath "$plugin.sha256" -Encoding utf8NoBOM
+      - name: 生成一键安装程序并验证安装、升级、卸载与配置保留
+        run: |
+          & "$env:XM_SOURCE/scripts/check_installer.ps1" -Dist (Join-Path $env:GITHUB_WORKSPACE 'dist')
       - name: 正式交付复核 ZIP 和校验和
         if: inputs.mode == 'formal'
         run: |
@@ -127,6 +130,8 @@ jobs:
         with:
           name: XM-MT5-Link-Windows-x64
           path: |
+            dist/XM-MT5-Link-Setup-x64.exe
+            dist/XM-MT5-Link-Setup-x64.exe.sha256
             dist/XM-MT5-Link-Windows-x64.zip
             dist/XM-MT5-Link-Windows-x64.zip.sha256
             dist/XM-MT5-Link-Extension.zip
@@ -151,17 +156,19 @@ jobs:
 
           机器共享授权：同一电脑及系统用户导入一次，各账户组共享有效期和同时运行额度，换交易账户无需重签。组数由发行方选择，旧账户对授权按原范围兼容；升级机器授权需重新签发，原密钥继续使用。超额或到期保留已有仓位退出保护。
 
-          v1.036 · 同组同账号仅改品种或合约，保留原凭证，插件与 EA 自动同步。启动前检查网页品种；网页采集临时超时可自动重试。升级前停止并退出，备份及保留 config、groups 和 runtime。更新完整包和实际浏览器环境内的插件 0.3.17，刷新 XM 网页。EA 1.020 与有效授权可继续使用。切换账号、服务器或实盘/模拟类型后仍须重新加载本组 SET 并导入新的 xm-connection.json。旧版已经变更的令牌须先重新绑定一次。
+          v1.037 · 新电脑下载 XM-MT5-Link-Setup-x64.exe，双击后点「安装」。自动创建桌面快捷方式并打开向导，默认不交易。首次从 ZIP 版升级，先核对两端、退出程序，备份 config、groups 和 runtime，再选择原 XM-Link.exe 所在目录。后续安装会记住位置。已有插件 0.3.17、EA 1.020 和有效凭证可沿用。
 
           本组控制窗口自动检查连接，交易仍须手动启动。插件显示已保存账户尾号、标签页绑定、本组端口与快照诊断，断线自动重试。
 
-          固定下载：https://github.com/${{ github.repository }}/releases/latest/download/XM-MT5-Link-Windows-x64.zip
+          一键安装：https://github.com/goodperson888/xm-mt5-link/releases/latest/download/XM-MT5-Link-Setup-x64.exe
 
-          请下载 XM-MT5-Link-Windows-x64.zip 完整包，解压到独立目录后直接双击 XM-Link.exe。浏览器插件 ZIP 和 GitHub 自动生成的 Source code ZIP 都不是完整程序。请保留 EXE 同目录全部文件。
+          备用 ZIP：https://github.com/${{ github.repository }}/releases/latest/download/XM-MT5-Link-Windows-x64.zip
+
+          如使用免安装版，下载 XM-MT5-Link-Windows-x64.zip 完整包，解压到独立目录后直接双击 XM-Link.exe。浏览器插件 ZIP 和 GitHub 自动生成的 Source code ZIP 都不是完整程序。请保留 EXE 同目录全部文件。
 
           HubStudio 请在目标环境的端口扫描保护允许列表追加本组端口（默认18767），保存后关闭并重开环境。详见包内使用说明。
           "@ | Set-Content -LiteralPath $notes -Encoding utf8
-          gh release create $tag dist/XM-MT5-Link-Windows-x64.zip dist/XM-MT5-Link-Windows-x64.zip.sha256 dist/XM-MT5-Link-Extension.zip dist/XM-MT5-Link-Extension.zip.sha256 dist/windows-self-test.json --target '${{ github.sha }}' --title $title --notes-file $notes --draft
+          gh release create $tag dist/XM-MT5-Link-Setup-x64.exe dist/XM-MT5-Link-Setup-x64.exe.sha256 dist/XM-MT5-Link-Windows-x64.zip dist/XM-MT5-Link-Windows-x64.zip.sha256 dist/XM-MT5-Link-Extension.zip dist/XM-MT5-Link-Extension.zip.sha256 dist/windows-self-test.json --target '${{ github.sha }}' --title $title --notes-file $notes --draft
           if ($LASTEXITCODE -ne 0) { throw 'Release 成品上传失败，旧版未替换' }
           gh release edit $tag --draft=false --latest
           if ($LASTEXITCODE -ne 0) { throw 'Release 尚未发布，旧版下载继续可用' }
