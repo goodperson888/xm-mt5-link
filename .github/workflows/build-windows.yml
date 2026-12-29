@@ -58,6 +58,9 @@ jobs:
           python .github/scripts/decrypt_build.py $source
           if ($LASTEXITCODE -ne 0) { throw '构建输入认证失败' }
           "XM_SOURCE=$source" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: 安装程序预检（中文目录和快捷方式）
+        run: |
+          & "$env:XM_SOURCE/scripts/check_installer.ps1" -Dist (Join-Path $env:RUNNER_TEMP 'setup-fixture') -Preflight
       - name: 确定编译环境
         id: toolchain
         if: inputs.mode == 'fast'
