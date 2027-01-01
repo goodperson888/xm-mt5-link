@@ -1,9 +1,9 @@
 {
   "format": 1,
-  "build": "2026-12-29-v1.038",
-  "ea_version": "1.020",
-  "extension_version": "0.3.18",
-  "encrypted_sha256": "b21d567ac0ed20d1d9eb937656552761352d246739845dbc35a2d4df9cd6246f",
-  "plaintext_sha256": "5936f511de23a2207b9a879e986e17f504d0b4effb25651c5c3e3bad00b5c7a5",
+  "build": "2027-01-01-v1.039",
+  "ea_version": "1.021",
+  "extension_version": "0.3.26",
+  "encrypted_sha256": "347c617f934a2fc219c423c72c11e4c27fa27b130e302dc189eaffeebbf17414",
+  "plaintext_sha256": "d0318a50ecdda74158bbd77145dc6dbd9903b89a2843b91d1b48aee3fef26695",
   "issuer_private_key_uploaded": false
 }
